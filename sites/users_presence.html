@@ -174,9 +174,10 @@
                   "datetime"
                 ],
                 "type": "timeRange",
+                // Opens on the last 12 months
                 "value": [
-                  1591001033000,
-                  1622407780000
+                  Date.now() - 365 * 24 * 60 * 60 * 1000,
+                  Date.now()
                 ],
                 "enlarged": true,
                 "plotType": "histogram",

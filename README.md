@@ -13,11 +13,11 @@ Each project has a card on the page.
 |---|---|---|
 | E4Warning Vector Risk Portals | <https://e4warning.github.io/vector-risk/> | [E4Warning/vector-risk](https://github.com/E4Warning/vector-risk) |
 | Species Report Coverage Map | <https://labs.mosquitoalert.com/sites/species_report_coverage.html> | this repository |
-| Spain Vector Risk Map | <https://labs.mosquitoalert.com/MosquitoAlertES/> | [MosquitoAlertES](https://github.com/Mosquito-Alert/MosquitoAlertES) |
+| Spain Mosquito Nowcast | <https://labs.mosquitoalert.com/spain-nowcast/> | [spain-nowcast](https://github.com/Mosquito-Alert/spain-nowcast) |
 | Data Portal | <https://labs.mosquitoalert.com/metadata_public_portal/> | [metadata_public_portal](https://github.com/Mosquito-Alert/metadata_public_portal) |
 | Users Presence Map | <https://labs.mosquitoalert.com/sites/users_presence.html> | this repository |
 | Mosquito R | <https://labs.mosquitoalert.com/mosquitoR/> | [mosquitoR](https://github.com/Mosquito-Alert/mosquitoR) |
-| Barcelona Vector Risk Map | <https://labs.mosquitoalert.com/MosquitoAlertBCN/> | [MosquitoAlertBCN](https://github.com/Mosquito-Alert/MosquitoAlertBCN) |
+| Barcelona Mosquito Nowcast | <https://labs.mosquitoalert.com/barcelona-nowcast/> | [barcelona-nowcast](https://github.com/Mosquito-Alert/barcelona-nowcast) |
 | Global Model Estimates | <https://labs.mosquitoalert.com/global_model_estimates/> | [global_model_estimates](https://github.com/Mosquito-Alert/global_model_estimates) |
 | Report Coverage Map | <https://labs.mosquitoalert.com/sites/report_coverage.html> | this repository |
 | Participation Statistics | <https://labs.mosquitoalert.com/participation/> | [participation](https://github.com/Mosquito-Alert/participation) |
@@ -28,7 +28,7 @@ Each project has a card on the page.
 index.html          the landing page, with one "brick" (card) per project
 sites/              the three maps kept in this repository
 static/css/         style.css (the landing page) and spinner.css (the maps' loading spinner)
-static/img/         the cards' images
+static/img/         the cards' images and social_preview.png (shown when the page is shared)
 static/             the logos and the favicon
 CNAME               the custom domain, labs.mosquitoalert.com
 ```
@@ -86,6 +86,11 @@ file. Each reads its data from Mosquito Alert's server when it is opened:
 | `species_report_coverage.html` | [`geo_all_species_reports.csv`](https://webserver.mosquitoalert.com/static/geo_all_species_reports.csv) | the date, position and species of each report |
 | `users_presence.html` | [`geo_user_fixes.csv`](https://webserver.mosquitoalert.com/static/geo_user_fixes.csv) | the number of app location fixes, by time and masked position |
 
+The two files of reports are written by `util_scripts/update_geo_reports_static.py` in
+[mosquito_alert](https://github.com/Mosquito-Alert/mosquito_alert), the server's code, and the file of location fixes
+by `update_geo_userfixes_static.py`, beside it. The dates of the reports come from the participants' phones, so a few
+can be wrong: `report_coverage.html` leaves out any in the future. `users_presence.html` opens on the last 12 months.
+
 The files are between about 5 and 25 MB, so the maps take a moment to load. The background maps come from Mapbox and
 need the access token set as `MAPBOX_TOKEN` in each file. If the backgrounds stop appearing, check that token first.
 
@@ -96,5 +101,5 @@ own licences.
 
 ## Use of AI tools
 
-Anthropic's Claude was used, under the maintainers' direction, as an assistant for writing this README and adding the
-E4Warning card.
+Anthropic's Claude was used, under the maintainers' direction, as an assistant for writing this README and for
+updating the landing page and the maps in `sites/`.

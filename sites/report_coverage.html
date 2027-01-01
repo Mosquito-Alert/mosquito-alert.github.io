@@ -434,6 +434,12 @@
       };
       const data = fetch("https://webserver.mosquitoalert.com/static/geo_all_complete_reports.csv")
         .then(response => response.text())
+        // Leave out reports dated in the future (from phones with a wrong date), which would stretch the timeline.
+        // Each line starts with the report's date, as in 2026-12-30 09:08:02+00:00.
+        .then(csv => {
+          const today = new Date().toISOString().slice(0, 10);
+          return csv.split('\n').filter((line, i) => i === 0 || line.slice(0, 10) <= today).join('\n');
+        })
         .then(data => keplerGl.processCsvData(data))
         .then(
           data => {
